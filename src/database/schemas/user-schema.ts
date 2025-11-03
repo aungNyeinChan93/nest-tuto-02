@@ -2,6 +2,8 @@
 
 import { integer, pgTable, varchar } from "drizzle-orm/pg-core";
 import { InferInsertModel, InferSelectModel } from "drizzle-orm";
+import { relations } from "drizzle-orm";
+import { postTable } from "./post-schema";
 
 
 
@@ -13,3 +15,8 @@ export const usersTable = pgTable("users", {
     age: integer().notNull(),
     email: varchar({ length: 255 }).notNull().unique(),
 });
+
+
+export const userRelations = relations(usersTable, ({ many }) => ({
+    posts: many(postTable)
+}))
